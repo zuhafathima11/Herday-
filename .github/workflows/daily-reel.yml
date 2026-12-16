@@ -1,0 +1,179 @@
+name: HerDay daily reel
+
+on:
+  schedule:
+    - cron: "41 12 * * *"        # every day at 18:11 IST (12:41 UTC)
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode file to post, e.g. episodes/ep03.txt (blank = next in line)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Render only, do not post to Instagram"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: herday-daily-reel
+  cancel-in-progress: false
+
+env:
+  ON_EMPTY: repeat               # when every episode has been posted: repeat the oldest, or "skip"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      episode: ${{ steps.pick.outputs.episode }}
+      stem: ${{ steps.pick.outputs.stem }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Pick today's episode
+        id: pick
+        env:
+          REQUESTED: ${{ inputs.episode }}
+        run: python scripts/next_episode.py "$REQUESTED" >> "$GITHUB_OUTPUT"
+
+      - name: Nothing to post
+        if: steps.pick.outputs.episode == ''
+        run: echo "::notice::Every episode has been posted and ON_EMPTY=skip. Add a new episodes/epNN.txt."
+
+      - name: Render reel (script, voices, visuals, captions, music)
+        if: steps.pick.outputs.episode != ''
+        run: python make.py "${{ steps.pick.outputs.episode }}"
+
+      - name: Check the video meets Reels specs
+        if: steps.pick.outputs.episode != ''
+        run: |
+          f="output/herday_${{ steps.pick.outputs.stem }}.mp4"
+          test -s "$f"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -of csv=p=0 "$f" | tee /tmp/v.txt
+          grep -q "h264,1080,1920" /tmp/v.txt
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$f" | grep -q aac
+          d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+          python -c "d=float('$d'); assert 3 <= d <= 90, d; print(f'duration {d:.1f}s OK')"
+
+      - name: Prepare public site for Instagram to fetch the video
+        if: steps.pick.outputs.episode != ''
+        run: |
+          mkdir -p site
+          cp "output/herday_${{ steps.pick.outputs.stem }}.mp4" site/
+          touch site/.nojekyll
+          echo '<!doctype html><title>HerDay</title><p>HerDay reels.</p>' > site/index.html
+
+      - name: Upload video for later jobs
+        if: steps.pick.outputs.episode != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel
+          path: output/herday_${{ steps.pick.outputs.stem }}.mp4
+          retention-days: 7
+
+      - name: Upload site for GitHub Pages
+        if: steps.pick.outputs.episode != '' && !inputs.dry_run
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  host:
+    needs: render
+    if: needs.render.outputs.episode != '' && !inputs.dry_run
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
+
+  post:
+    needs: [render, host]
+    if: needs.render.outputs.episode != '' && !inputs.dry_run
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh Instagram token (keeps it alive past 60 days)
+        id: token
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_API_HOST: ${{ vars.IG_API_HOST }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ]; then echo "::error::Secret IG_ACCESS_TOKEN is not set"; exit 1; fi
+          host="${IG_API_HOST:-graph.instagram.com}"
+          if [ "$host" != "graph.instagram.com" ] || [ -z "$GH_PAT" ]; then
+            echo "Token refresh skipped (needs Instagram Login and a GH_PAT secret)."
+            exit 0
+          fi
+          resp=$(curl -s "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${IG_ACCESS_TOKEN}" || true)
+          new=$(printf '%s' "$resp" | python -c "import sys,json; print(json.load(sys.stdin).get('access_token',''))" 2>/dev/null || true)
+          if [ -n "$new" ]; then
+            echo "::add-mask::$new"
+            printf '%s' "$new" | GH_TOKEN="$GH_PAT" gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY"
+            echo "Token refreshed for another 60 days."
+          else
+            echo "::warning::Token refresh did not succeed this run (normal if the token is under 24 hours old). Posting with the current token."
+          fi
+
+      - name: Publish reel to Instagram
+        id: publish
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_API_HOST: ${{ vars.IG_API_HOST }}
+          IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+          PAGE_URL: ${{ needs.host.outputs.page_url }}
+          VIDEO_FILE: herday_${{ needs.render.outputs.stem }}.mp4
+          EPISODE_STEM: ${{ needs.render.outputs.stem }}
+        run: python scripts/publish.py
+
+      - name: Download the rendered video
+        uses: actions/download-artifact@v4
+        with:
+          name: reel
+          path: output
+
+      - name: Commit the video and the posting log
+        run: |
+          git config user.name "herday-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/posted.json "output/herday_${{ needs.render.outputs.stem }}.mp4"
+          git commit -m "Posted ${{ needs.render.outputs.stem }} to Instagram [skip ci]" || echo "Nothing to commit"
+          for i in 1 2 3; do
+            git pull --rebase -q && git push -q && break
+            sleep 5
+          done
+
+      - name: Summary
+        run: |
+          echo "### HerDay posted ${{ needs.render.outputs.stem }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "${{ steps.publish.outputs.permalink }}" >> "$GITHUB_STEP_SUMMARY"

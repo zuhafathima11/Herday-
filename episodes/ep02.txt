@@ -1,0 +1,7 @@
+HOOK [villain] | CRAMPY: You think I'm just a little pain? I'm a whole chemical reaction.
+THE SHED [shed] | DIDI: Every month, if there's no pregnancy, your uterus sheds its lining.
+THE CHEMICALS [pg] | DIDI: To push it out, your body releases prostaglandins, chemicals that make the uterus contract.
+THE SQUEEZE [vessel] | DIDI: Strong contractions press on blood vessels. Less blood flow means less oxygen, and that is the cramp you feel.
+THE HERDAY KIT [products] | DIDI: That's why we made HerDay drink mixes, chocolate bites and ice cream bites, for exactly these days.
+RED FLAG | DIDI: And if the pain stops your life, see a doctor.
+FOLLOW | DIDI: Less pain. Better mood. More you. Follow HerDay.

@@ -1,0 +1,6 @@
+HOOK [villain] | CRAMPY: Three lies about me that everyone believes.
+MYTH 1 [myth:It's all in your head] | DIDI: Myth one. It's all in your head. Busted. Cramps come from real muscle contractions.
+MYTH 2 [myth:Never move on your period] | DIDI: Myth two. Never move on your period. Busted. Gentle movement and stretching can help.
+MYTH 3 [myth:Severe pain is normal] | DIDI: Myth three. Severe pain is normal. Busted. If it stops your life, see a doctor.
+THE HERDAY KIT [products] | DIDI: What's real? Heat, rest, movement, and a little comfort from HerDay.
+FOLLOW | DIDI: Less pain. Better mood. More you. Follow HerDay.

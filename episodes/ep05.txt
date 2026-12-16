@@ -1,0 +1,6 @@
+HOOK [villain] | CRAMPY: Day one. Let's ruin it.
+MORNING [time:morning] | DIDI: Morning. Start warm. A HerDay drink mix, a hot water bottle, and plenty of water.
+AFTERNOON [time:afternoon] | DIDI: Afternoon. Stretch a little, walk a little, and grab a HerDay chocolate bite.
+NIGHT [time:night] | DIDI: Night. Rest, heat, and a HerDay ice cream bite for your mood.
+RED FLAG | DIDI: Pain that stops your day? That's your sign to see a doctor.
+FOLLOW | DIDI: Less pain. Better mood. More you. Follow HerDay.
