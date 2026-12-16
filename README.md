@@ -1,6 +1,9 @@
 # HerDay: less pain, better mood, more you
 
-**Niche:** 30-second reels that explain period cramps and period mood with real science, for her and everyone around her.
+**Instagram:** [@herday123456](https://www.instagram.com/herday123456/)
+**Watch the reels here (no login needed):** [`output/`](output/): `herday_ep01.mp4` … `herday_ep05.mp4`
+
+**Niche:** short reels that explain period cramps and period mood with real science, for her and everyone around her.
 Recurring cast: **Crampy** (the villain cramp, smug voice) vs **Didi** (calm big-sister narrator) and **Uma** (the uterus), with a live **Pain-o-Meter** and a section progress bar.
 
 ## One command
