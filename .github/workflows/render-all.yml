@@ -1,0 +1,50 @@
+name: Render all episodes (with voices)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/render-all.yml"
+      - "episodes/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: herday-render-all
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Render every episode
+        run: |
+          for ep in episodes/ep*.txt; do
+            stem=$(basename "$ep" .txt)
+            case "$stem" in *.caption) continue ;; esac
+            python make.py "$ep"
+          done
+          ls -la output/
+
+      - name: Commit the videos
+        run: |
+          git config user.name "herday-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/*.mp4
+          git commit -m "Render all HerDay episodes with voices [skip ci]" || echo "Nothing to commit"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
