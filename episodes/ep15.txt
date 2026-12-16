@@ -1,0 +1,6 @@
+HOOK [villain] | CRAMPY: Her brother, her partner, her friends. They have no idea I'm here.
+THE REALITY [crowd] | DIDI: Every month, the women around you might be in pain and not saying a word.
+HOW TO HELP [helps] | DIDI: Offer a hot water bottle, help with chores, and don't make her explain.
+WHAT TO SAY [myth:Just push through it] | DIDI: Never say, just push through it. Busted. Say, I'm here, what do you need?
+THE HERDAY KIT [products] | DIDI: A HerDay drink mix or a box of chocolate bites says I care.
+FOLLOW | DIDI: Share this with the boys in your group. Follow HerDay.

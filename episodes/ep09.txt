@@ -1,0 +1,6 @@
+HOOK [villain] | CRAMPY: Want to make her day worse? Just say one of these.
+DON'T SAY [myth:Are you PMSing?] | DIDI: Don't say, are you PMSing. Busted. Her feelings are real, not a symptom to dismiss.
+DON'T SAY [myth:It can't hurt that much] | DIDI: Don't say, it can't hurt that much. Busted. You can't feel her pain, so believe her.
+SAY THIS [helps] | DIDI: Say this instead. Want a hot water bottle? Can I get you anything?
+THE HERDAY KIT [products] | DIDI: Or just show up with a HerDay chocolate bite. Trust us.
+FOLLOW | DIDI: Send this to someone who needs to learn it. Follow HerDay.

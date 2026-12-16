@@ -1,0 +1,6 @@
+HOOK [villain] | CRAMPY: Jeans fit yesterday? Not today. You're welcome.
+WHY BLOATING [hormones] | DIDI: Hormone shifts before your period can make your body hold on to more water.
+IT'S NORMAL [crowd] | DIDI: That puffy feeling is common, and it usually eases once your period gets going.
+WHAT HELPS [helps] | DIDI: Drink water, move gently, and go easy on very salty food.
+THE HERDAY KIT [products] | DIDI: And keep a HerDay treat close for the days you just need comfort.
+FOLLOW | DIDI: Less pain. Better mood. More you. Follow HerDay.

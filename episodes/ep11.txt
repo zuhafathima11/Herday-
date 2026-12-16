@@ -1,0 +1,6 @@
+HOOK [villain] | CRAMPY: Exercise? On your period? You'd never.
+THE SURPRISE [myth:Rest is the only cure] | DIDI: Rest helps, but it's not the only answer. Busted.
+WHY MOVING HELPS [helps] | DIDI: Gentle movement gets blood flowing and releases endorphins, your body's natural mood lifters.
+TRY THIS [time:afternoon] | DIDI: A slow walk, some stretching, or easy yoga. Nothing intense.
+THE HERDAY KIT [products] | DIDI: Then refuel with a HerDay drink mix.
+FOLLOW | DIDI: Less pain. Better mood. More you. Follow HerDay.

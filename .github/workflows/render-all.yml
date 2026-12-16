@@ -37,6 +37,7 @@ jobs:
           for ep in episodes/ep*.txt; do
             stem=$(basename "$ep" .txt)
             case "$stem" in *.caption) continue ;; esac
+            if [ -s "output/herday_${stem}.mp4" ]; then echo "skip $stem (already rendered)"; continue; fi
             python make.py "$ep"
           done
           ls -la output/

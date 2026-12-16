@@ -1,0 +1,6 @@
+HOOK [villain] | CRAMPY: Suddenly you need chocolate. Right now. Interesting.
+WHY CRAVINGS [hormones] | DIDI: Before and during your period, shifting hormones can change your appetite.
+MOOD AND FOOD [mood] | DIDI: When mood dips, the body often reaches for comfort food.
+NO GUILT [crowd] | DIDI: Cravings are normal. You don't need to feel guilty about them.
+THE HERDAY KIT [products] | DIDI: So we made comfort you can feel good about. HerDay chocolate bites and ice cream bites.
+FOLLOW | DIDI: Less pain. Better mood. More you. Follow HerDay.

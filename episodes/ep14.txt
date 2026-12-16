@@ -1,0 +1,6 @@
+HOOK [villain] | CRAMPY: I love surprise attacks. Don't track me.
+YOUR CYCLE [hormones] | DIDI: Your hormones follow a pattern every month. Tracking helps you see it.
+WHAT TO TRACK [helps] | DIDI: Note your start date, your pain, your mood, and your energy.
+WHY IT HELPS [time:morning] | DIDI: You can plan ahead, and you'll have real details to show a doctor.
+THE HERDAY KIT [products] | DIDI: And you'll know exactly when to stock up on HerDay.
+FOLLOW | DIDI: Less pain. Better mood. More you. Follow HerDay.

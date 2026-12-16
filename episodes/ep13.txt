@@ -1,0 +1,6 @@
+HOOK [villain] | CRAMPY: They told you it's just a bad period. Maybe it's more.
+NOT ALWAYS NORMAL [redflag] | DIDI: Pain that stops you from working, studying, or living your life is not something to ignore.
+WHAT IT COULD BE [shed] | DIDI: Conditions like endometriosis can cause severe period pain, and they are often missed for years.
+WHAT TO DO [helps] | DIDI: Track your pain, write down what you feel, and take it to a gynaecologist.
+YOU DESERVE ANSWERS [crowd] | DIDI: Your pain is real. You deserve to be heard.
+FOLLOW | DIDI: Send this to someone who needs it. Follow HerDay.

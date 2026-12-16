@@ -1,0 +1,6 @@
+HOOK [villain] | CRAMPY: A hot water bottle? Please. That can't stop me. Can it?
+WHY HEAT WORKS [vessel] | DIDI: Heat relaxes the muscles of your uterus and helps blood flow back in.
+MORE BLOOD FLOW [helps] | DIDI: More blood flow means more oxygen, and less of that squeezing pain.
+HOW TO USE IT [time:night] | DIDI: Keep it warm, not burning hot, on your lower belly or back.
+THE HERDAY KIT [products] | DIDI: Pair it with a warm HerDay drink mix and give yourself a slow evening.
+FOLLOW | DIDI: Less pain. Better mood. More you. Follow HerDay.
